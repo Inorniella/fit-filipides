@@ -7,6 +7,7 @@ Every version has a dated entry here, a git tag `vX.Y.Z` and a GitHub Release wi
 ## [Unreleased]
 
 ### Changed
+- Docs now state that the end-to-end ChatGPT run was done on a free account.
 - The project is now called fit-filipides (repository, README and docs).
 
 ### Added
