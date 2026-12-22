@@ -23,5 +23,11 @@ Database tests run only if `TEST_DATABASE_URL` points to a **throwaway** Postgre
 - Keep them small and focused; describe what changed and why.
 - Add or update tests when you touch parsing, `workouts.py` or `gpx.py`.
 - Migrations must be **idempotent** and numbered after the last one. If a view gets new columns, use `DROP VIEW IF EXISTS ... ; CREATE VIEW ...`.
-- Add a line to `CHANGELOG.md`.
+- Add a line to `CHANGELOG.md` (under `[Unreleased]` until the version is cut).
 - Never commit `.env`, tokens, GPX of your real routes or exports of your Garmin data. Use synthetic data in tests and examples.
+
+## Releasing a version
+
+1. Move the `[Unreleased]` entries to a new `## [X.Y.Z] - YYYY-MM-DD` section and set `version` in `pyproject.toml`. Merge that PR.
+2. Tag the merge commit: `git tag -a vX.Y.Z <commit> -m "vX.Y.Z" && git push origin vX.Y.Z`.
+3. The `Release` workflow creates the GitHub Release from the CHANGELOG entry. Nothing else to do.

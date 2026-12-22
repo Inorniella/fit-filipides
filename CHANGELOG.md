@@ -2,6 +2,17 @@
 
 Semantic versioning. Each version lists the migrations it includes; apply them with `python -m filipides migrate`.
 
+Every version has a dated entry here, a git tag `vX.Y.Z` and a GitHub Release with the text of its entry. Versions 0.2.0 to 0.7.0 were developed in a private repository and ported here on 2026-12-04 in a single commit: they have no tag and no recorded date. 0.7.1 is the first tagged version.
+
+## [Unreleased]
+
+### Changed
+- The project is now called fit-filipides (repository, README and docs).
+
+### Added
+- Beginner guides for GitHub and Supabase (human articles and AI setup guides) in `docs/guides`.
+- Release process: `CONTRIBUTING.md` says how to tag a version, and a workflow creates the GitHub Release from the matching `CHANGELOG.md` entry when a `vX.Y.Z` tag is pushed.
+
 ## [0.9.0] - 2026-12-17
 
 Strength and HIIT sessions (Body Pump...) in the sync and the analysis, and manual logging when the class was not recorded with the watch. Includes migration 010 (you must apply it: `python -m filipides migrate --only 010`).
@@ -34,7 +45,7 @@ Works with ChatGPT (and any assistant), not only Claude. No migrations.
 - `docs/claude-project-instructions.md` is now `docs/coach-instructions.md`, split into a base block plus Variant A (database access) and Variant B (export and `import-plan`). The old path stays as a short pointer so existing links keep working.
 - `planned_workouts.created_by` keeps its default `claude` (no migration, nothing reads it); `import-plan` sets it from `--source`, and Variant A tells ChatGPT to use `chatgpt`.
 
-## [0.7.1]
+## [0.7.1] - 2026-12-05
 
 Impact load and grade-adjusted pace as columns. Includes migration 009.
 
@@ -153,7 +164,7 @@ Plan stored, linked to what was done and preserved as originally proposed. Inclu
 - `002_coach_views.sql` only creates `coach.plan_vs_actual` if it does not exist, so rerunning `migrate` does not clash with the extended version from 004.
 - Claude project instructions: how to fill `structure` and how to review with the new view.
 
-## [0.1.0]
+## [0.1.0] - 2026-11-12
 
 - Syncing of activities, splits and wellness from Garmin into Supabase.
 - `planned_workouts` table, `coach.*` views and optional `claude_planner` role (migrations 000-003).
