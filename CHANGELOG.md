@@ -9,6 +9,7 @@ Every version has a dated entry here, a git tag `vX.Y.Z` and a GitHub Release wi
 ### Changed
 - Docs now state that the end-to-end ChatGPT run was done on a free account.
 - The project is now called fit-filipides (repository, README and docs).
+- README links to the guide without code (English and Spanish) on ignacionorniella.com.
 
 ### Added
 - Beginner guides for GitHub and Supabase (human articles and AI setup guides) in `docs/guides`.

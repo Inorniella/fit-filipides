@@ -2,6 +2,8 @@
 
 Download your Garmin data into Supabase and let an AI assistant read it, write your training plan and push it to your watch. It works with Claude (a training project on claude.ai, or Claude Code) and with ChatGPT; for ChatGPT see [docs/chatgpt.md](docs/chatgpt.md) (run end to end once on a free account: it read the data over MCP, wrote a plan that ended up in the database, and `push-plan` sent it to Garmin).
 
+**Guide without reading code:** [English](https://ignacionorniella.com/en/blog/ai-running-coach-garmin-watch/) · [Español](https://ignacionorniella.com/blog/entrenador-ia-reloj-garmin/)
+
 **Sync + planning + push to your watch, in one open-source repo.** Most Garmin tools cover only one of these; this one closes the loop.
 
 ```
