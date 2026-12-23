@@ -140,6 +140,10 @@ See [`examples/`](examples/): a sample plan to insert, and what a conversation w
 
 Issues and PRs are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Contact
+
+Questions or feedback: [contact@ignacionorniella.com](mailto:contact@ignacionorniella.com).
+
 ## Tests
 
 `pytest` (parsing, workout translation and GPX, no network). The database tests are enabled with `TEST_DATABASE_URL` pointing to a **throwaway** Postgres with the migrations applied. They truncate the tables, so never point them at real data.
