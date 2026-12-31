@@ -15,7 +15,7 @@
 - The code connects **directly to Postgres** with `DATABASE_URL` (driver `pg8000`). It does **not** use Supabase's `anon` or `service_role` API keys, and the user does not need them.
 - Required connection type: **Session pooler** (IPv4). The *Direct connection* is IPv6-only and commonly fails on home networks and GitHub runners. Format:
   `postgresql://postgres.<project-ref>:<password>@<pooler-host>:5432/postgres`
-- Schema comes from `migrations/000`–`010`, applied in order by `python -m filipides migrate` (idempotent; safe to re-run). Migration `003` (role `claude_planner`) is **optional**; read its header before applying or recommending it.
+- Schema comes from `migrations/000`–`011`, applied in order by `python -m filipides migrate` (idempotent; safe to re-run). Migration `003` (role `claude_planner`) is **optional**; read its header before applying or recommending it.
 - Tables: `users`, `activities`, `splits`, `wellness_log`, `user_sessions`, `sync_log`, `planned_workouts`, `routes`, `shoes`, `athlete_thresholds`. Views live in schema `coach`, which Supabase's REST API does not expose. Every table has RLS enabled with no public policies. Don't weaken this.
 - Single-athlete design: one row in `users`.
 - Free plan pauses a project after about a week of inactivity; the daily workflow keeps it active.

@@ -53,7 +53,7 @@ The schema (`users`, `activities`, `splits`, `wellness_log`, `user_sessions`, `s
 | `python -m filipides sync` | Incremental: new activities (running, cycling, swimming, strength/HIIT) + 7 days of wellness + the watch's thresholds |
 | `python -m filipides sync --days 400` | Activity history |
 | `python -m filipides sync --days 60 --force-splits` | Download laps, running dynamics and stamina again for every activity in the window (backfill) |
-| `python -m filipides log-session --minutes 40 [--sport strength\|hiit\|cardio] [--name ...] [--at 'YYYY-MM-DD HH:MM']` | Log a strength/HIIT class recorded without the watch, so its time counts (migration 010) |
+| `python -m filipides log-session --minutes 40 [--sport strength\|hiit\|cardio] [--name ...] [--at 'YYYY-MM-DD HH:MM']` | Log a strength/HIIT class recorded without the watch, so its time counts (migrations 010 and 011) |
 | `python -m filipides thresholds` | Store the lactate threshold, threshold power, max HR, VO2max and zones the watch calculated (a new row only when something changes) |
 | `python -m filipides wellness --days 30` | Wellness only: sleep, HRV, resting HR, body battery, stress, readiness |
 | `python -m filipides push-plan --dry-run` | Show the workouts that would be pushed to the watch (does not touch Garmin) |
