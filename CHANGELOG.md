@@ -6,12 +6,18 @@ Every version has a dated entry here, a git tag `vX.Y.Z` and a GitHub Release wi
 
 ## [Unreleased]
 
+### Fixed
+- A wrong `ENCRYPTION_KEY` was reported as `No Garmin session stored`; it now says the session cannot be decrypted.
+- A malformed `DATABASE_URL` silently tried to connect to `localhost`; it now says what is wrong, without printing the URL.
+
 ### Changed
+- Supabase guides: the connection string is under the **Connect** button.
 - Docs now state that the end-to-end ChatGPT run was done on a free account.
 - The project is now called fit-filipides (repository, README and docs).
 - README links to the guide without code (English and Spanish) on ignacionorniella.com.
 
 ### Added
+- `docs/ai/start-here.md`: one file with every step in order (Windows and Mac) to attach to an AI assistant.
 - Beginner guides for GitHub and Supabase (human articles and AI setup guides) in `docs/guides`.
 - Release process: `CONTRIBUTING.md` says how to tag a version, and a workflow creates the GitHub Release from the matching `CHANGELOG.md` entry when a `vX.Y.Z` tag is pushed.
 

@@ -30,7 +30,7 @@ Create an account at supabase.com (free plan). Sign-in with GitHub is fine.
 Dashboard → New project: name (e.g. `garmin-coach`), a **strong database password** the user saves in a password manager, and a **region in Europe** (e.g. Frankfurt, Ireland, London; pick the closest one to the user). Explain why: health data stays in Europe (GDPR) and latency is lower. **Warn that the region cannot be changed after creation**; if it was wrong, create a new project and redo steps 3 to 5. Do not accept a non-European region by default; if the user lives elsewhere, ask them. Wait until the project status is healthy.
 
 ### 3. Connection string
-Project Settings → Database → Connection string → choose **Session pooler**. The user replaces `[YOUR-PASSWORD]` with the database password.
+Press **Connect** (top of the project page) → choose **Session pooler**. The user replaces `[YOUR-PASSWORD]` with the database password.
 - If the password has `@ : / ? # %`, those characters must be URL-encoded in `DATABASE_URL`, or the user should reset to a password with letters and digits only.
 - The user pastes the string into `.env` as `DATABASE_URL=` themselves.
 
@@ -58,6 +58,7 @@ Optional check with no secrets: ask them to run `python -m filipides sync --days
 | Symptom | Likely cause | Fix |
 |---|---|---|
 | Timeout, "network is unreachable", host not found | Direct (IPv6) connection string | Use the Session pooler string |
+| `DATABASE_URL is not a valid connection string`, or `InterfaceError ... address is None` | Quotes, only the password pasted, `[YOUR-PASSWORD]` left in, or special characters | Copy the Session pooler string again, on one line |
 | `password authentication failed` | Wrong password, or unencoded special characters | Reset password in Project Settings → Database; update `.env` and the GitHub secret; encode characters |
 | `tenant or user not found` | Wrong pooler user (`postgres.<project-ref>`) or region host | Copy the string again from the dashboard, unmodified except the password |
 | `migrate` fails on a file | Partial earlier run, or wrong database | Re-run (idempotent); share the error text; confirm it targets the right project |

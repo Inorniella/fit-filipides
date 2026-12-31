@@ -68,11 +68,30 @@ def _ssl_context(mode: str, host: str):
     return ctx
 
 
+BAD_URL = (
+    "DATABASE_URL is not a valid connection string ({why}). Copy the Session pooler string from Supabase "
+    "(Connect button) on one line, without quotes: "
+    "postgresql://postgres.<project-ref>:<password>@<pooler-host>:5432/postgres"
+)
+
+
 def _connect_kwargs(url: str) -> dict:
-    u = urlparse(url)
+    # Messages never include the URL: it holds the password and Actions logs may be read by others.
+    if "[YOUR-PASSWORD]" in url:
+        raise RuntimeError(BAD_URL.format(why="replace [YOUR-PASSWORD], brackets included, with your password"))
+    if not url.startswith(("postgresql://", "postgres://")):
+        raise RuntimeError(BAD_URL.format(why="it must start with postgresql://"))
+    try:
+        u = urlparse(url)
+        url_port = u.port
+    except ValueError:
+        raise RuntimeError(BAD_URL.format(why="the password may have characters such as / # ? that need "
+                                              "URL-encoding; a password of letters and digits avoids it")) from None
     q = {k: v[0] for k, v in parse_qs(u.query).items()}
+    if "@" in u.netloc and not (u.hostname or q.get("host")):
+        raise RuntimeError(BAD_URL.format(why="the host is missing"))
     host = q.get("host") or u.hostname or "localhost"
-    port = int(q.get("port") or u.port or 5432)
+    port = int(q.get("port") or url_port or 5432)
     local = host.startswith("/") or host in ("localhost", "127.0.0.1")
     mode = env("DATABASE_SSLMODE") or q.get("sslmode") or ("disable" if local else "require")
     kwargs = {
@@ -127,6 +146,11 @@ def load_garmin_token(conn, user_id: str) -> str | None:
     if not row:
         return None
     token = decrypt(row["token_enc"])
+    if not token and row["token_enc"]:
+        raise RuntimeError(
+            "A Garmin session is stored but it cannot be decrypted: ENCRYPTION_KEY is not the one used at "
+            "login. Make it identical in .env and in the GitHub secret, or run `python -m filipides login` again."
+        )
     return token or None
 
 
