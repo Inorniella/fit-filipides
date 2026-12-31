@@ -27,7 +27,9 @@ python -m filipides login       # asks for your Garmin MFA code
 python -m filipides sync --days 60
 ```
 
-New to GitHub or Supabase? Start with the beginner guides: [GitHub](docs/guides/github-basics.md) and [Supabase](docs/guides/supabase-basics.md). If you use an AI assistant, give it [docs/ai/github-setup.md](docs/ai/github-setup.md) and [docs/ai/supabase-setup.md](docs/ai/supabase-setup.md) and it will walk you through the setup.
+Not a developer? Attach [docs/ai/start-here.md](docs/ai/start-here.md) to a chat with your AI assistant: it has every step in order.
+
+New to GitHub or Supabase? Read the beginner guides: [GitHub](docs/guides/github-basics.md) and [Supabase](docs/guides/supabase-basics.md). If you use an AI assistant, give it [docs/ai/github-setup.md](docs/ai/github-setup.md) and [docs/ai/supabase-setup.md](docs/ai/supabase-setup.md) and it will walk you through the setup.
 
 Then connect your assistant (Claude or ChatGPT) with the Supabase MCP and paste [`docs/coach-instructions.md`](docs/coach-instructions.md) into your project. Details and daily automation with GitHub Actions: see [Setup](#setup).
 

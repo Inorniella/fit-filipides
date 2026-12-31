@@ -27,8 +27,8 @@ There is no server run by this project. The data goes from Garmin to *your* Supa
 ## The setup in five steps
 
 1. **Create an account** at supabase.com (the free plan is enough). Sign-in with GitHub is fine.
-2. **Create a new project.** Pick a name, a strong database password, and a **region in Europe** (for example Frankfurt, Ireland or London). That keeps your health data in the EU/Europe, which matters for privacy rules such as GDPR, and it is closer to you. **The region cannot be changed afterwards**: if you picked the wrong one, create a new project and run the setup again. Save the password. Wait a minute or two until the project is ready.
-3. **Copy the session-pooler connection string.** In the project: *Project Settings → Database → Connection string*, choose **Session pooler**. Replace `[YOUR-PASSWORD]` with your database password. If the password contains characters such as `@`, `:` or `/`, either choose a simpler one or URL-encode those characters.
+2. **Create a new project.** Pick a name, a strong database password, and a **region in Europe** (for example Frankfurt, Ireland or London). That keeps your health data in the EU/Europe, which matters for privacy rules such as GDPR, and it is closer to you. **The region cannot be changed afterwards**: if you picked the wrong one, create a new project and run the setup again. A long password of letters and digits only avoids problems later. Save it. Wait a minute or two until the project is ready.
+3. **Copy the session-pooler connection string.** In the project, press **Connect** (top of the page) and choose **Session pooler**. Replace `[YOUR-PASSWORD]` with your database password. If the password contains characters such as `@`, `:` or `/`, either choose a simpler one or URL-encode those characters.
 4. **Put it in `.env`** as `DATABASE_URL=...` (and later in GitHub as a secret). Never in a chat.
 5. **Create the tables.** On your computer: `python -m filipides migrate`. Supabase's *Table Editor* should now list `activities`, `planned_workouts` and others.
 

@@ -1,6 +1,6 @@
 # AI guide: GitHub setup for fit-filipides
 
-**Audience: an AI assistant helping a non-technical user.** Read this whole file before starting. The human-readable version is `docs/guides/github-basics.md`.
+**Audience: an AI assistant helping a non-technical user.** Read this whole file before starting. For the full installation in order, use [`start-here.md`](start-here.md). Don't invent SQL, tables or scripts: the project creates its own. The human-readable version is `docs/guides/github-basics.md`.
 
 ## Your role and rules
 
@@ -81,9 +81,9 @@ Rules for this step:
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| No "Run workflow" button | Workflows disabled, or the file `.github/workflows/sync.yml` is missing | Enable Actions; re-upload the `.github` folder |
+| No "Run workflow" button, or **Sync Garmin** not listed | Workflows disabled or not listed yet, or `.github/workflows/sync.yml` is missing | Enable Actions; open `https://github.com/<user>/<repo>/actions/workflows/sync.yml`; if the file is missing, upload the `.github` folder |
 | `Session is no longer valid` | Garmin session expired | User runs `python -m filipides login` locally |
-| Decrypt / `InvalidToken` error | `ENCRYPTION_KEY` in GitHub differs from local | Make them equal, or run `login` again after changing it |
+| `cannot be decrypted` | `ENCRYPTION_KEY` in GitHub differs from local | Make them equal, or run `login` again after changing it |
 | Connection / `could not translate host` / timeout | Wrong `DATABASE_URL` (direct connection is IPv6-only) | Use the **session pooler** string; see the Supabase guide |
 | Garmin 403/429 or connection refused from the runner | Garmin blocks some data-centre IPs | Run `sync` locally or on an always-on machine (cron / Task Scheduler) |
 | Scheduled runs stopped after weeks | GitHub disables schedules on inactive repos | Re-enable the workflow in the Actions tab |
