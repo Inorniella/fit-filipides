@@ -44,7 +44,6 @@ def test_no_stored_session_returns_none():
     "postgresql://postgres.ref:12#ss@host:5432/postgres",
     "postgresql://postgres.ref:12?ss@host:5432/postgres",
     "postgresql://postgres.ref:pass@:5432/postgres",
-    "postgresql://postgres.<project-ref>:<password>@<pooler-host>:5432/postgres",
 ])
 def test_bad_database_url_is_explained_without_leaking_it(url):
     with pytest.raises(RuntimeError, match="not a valid connection string") as exc:
@@ -55,3 +54,8 @@ def test_bad_database_url_is_explained_without_leaking_it(url):
 def test_good_database_url():
     kwargs = db._connect_kwargs("postgresql://postgres.ref:p%40ss@host:5432/postgres")
     assert (kwargs["host"], kwargs["port"], kwargs["password"]) == ("host", 5432, "p@ss")
+
+
+def test_untouched_example_url_is_explained():
+    with pytest.raises(RuntimeError, match="still the example"):
+        db._connect_kwargs("postgresql://postgres.<project-ref>:<password>@<pooler-host>:5432/postgres")
