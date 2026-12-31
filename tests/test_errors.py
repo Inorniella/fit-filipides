@@ -23,6 +23,14 @@ def test_wrong_encryption_key_is_not_reported_as_missing_session(monkeypatch):
         db.load_garmin_token(_Conn({"token_enc": token}), "user")
 
 
+def test_malformed_encryption_key_is_explained(monkeypatch):
+    monkeypatch.setenv("ENCRYPTION_KEY", "not-a-key")
+    with pytest.raises(RuntimeError, match="not a valid key"):
+        crypto.encrypt("x")
+    with pytest.raises(RuntimeError, match="not a valid key"):
+        crypto.decrypt("x")
+
+
 def test_no_stored_session_returns_none():
     assert db.load_garmin_token(_Conn(None), "user") is None
 
@@ -33,7 +41,10 @@ def test_no_stored_session_returns_none():
     "postgresql://postgres.ref:[YOUR-PASSWORD]@host:5432/postgres",
     "postgresql://postgres.ref:pa#ss@host:5432/postgres",
     "postgresql://postgres.ref:pa/ss@host:5432/postgres",
+    "postgresql://postgres.ref:12#ss@host:5432/postgres",
+    "postgresql://postgres.ref:12?ss@host:5432/postgres",
     "postgresql://postgres.ref:pass@:5432/postgres",
+    "postgresql://postgres.<project-ref>:<password>@<pooler-host>:5432/postgres",
 ])
 def test_bad_database_url_is_explained_without_leaking_it(url):
     with pytest.raises(RuntimeError, match="not a valid connection string") as exc:

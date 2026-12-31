@@ -9,6 +9,7 @@ Every version has a dated entry here, a git tag `vX.Y.Z` and a GitHub Release wi
 ### Fixed
 - A wrong `ENCRYPTION_KEY` was reported as `No Garmin session stored`; it now says the session cannot be decrypted.
 - A malformed `DATABASE_URL` silently tried to connect to `localhost`; it now says what is wrong, without printing the URL.
+- A malformed `ENCRYPTION_KEY` ended in a traceback; it now says how to copy it.
 
 ### Changed
 - Supabase guides: the connection string is under the **Connect** button.

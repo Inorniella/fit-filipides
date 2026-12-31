@@ -4,7 +4,7 @@
 
 You don't need to know how to code. Before you start, check that you have:
 
-- **A Windows PC or a Mac** for the first setup (about an hour). A phone or tablet is not enough: you have to install Python and log in to Garmin once from a computer. Afterwards you can use your phone.
+- **A Windows PC or a Mac** for the first setup. A phone or tablet is not enough: you have to install Python and log in to Garmin once from a computer. Afterwards you can use your phone.
 - A **Garmin Connect** account, with your password at hand.
 - **A personal AI account** (ChatGPT, Claude...). Don't use a work account: your employer may block connectors, and this is your health data.
 
@@ -78,7 +78,7 @@ If they close the window, they must go back to the folder and activate `.venv` a
 
 The user types, after each `=`, with no spaces or quotes:
 
-- `DATABASE_URL`: the full string from step 3.
+- `DATABASE_URL`: delete the example after the `=` and paste the full string from step 3.
 - `ENCRYPTION_KEY`: the line that `genkey` printed (ends in `=`).
 - `GARMIN_EMAIL` and `GARMIN_PASSWORD`.
 - `ATHLETE_USER_ID`: leave empty.
@@ -98,7 +98,7 @@ python -m filipides sync --days 365 --wellness-days 90
 ### 7. Daily sync on GitHub
 
 1. In their repo: **Settings → Secrets and variables → Actions → New repository secret**. Create `DATABASE_URL` and `ENCRYPTION_KEY`, **copied from `.env`**, only the part after `=`. Don't generate a new key.
-2. **Actions** tab → **Sync Garmin** → **Run workflow**. If Sync Garmin is not listed, open `https://github.com/<their-user>/<their-repo>/actions/workflows/sync.yml`.
+2. **Actions** tab (if GitHub asks, enable workflows) → **Sync Garmin** → **Run workflow**. If Sync Garmin is not listed, open `https://github.com/<their-user>/<their-repo>/actions/workflows/sync.yml`.
 3. A green tick means it works. If it is red, ask for the error text of the failed step.
 
 ### 8. Connect the assistant
@@ -106,7 +106,11 @@ python -m filipides sync --days 365 --wellness-days 90
 Only after step 7 is green. Paste [`coach-instructions.md`](../coach-instructions.md) (ask the user to copy it into the chat) into a new project.
 
 - **With the Supabase connector (MCP):** Base + Variant A. Limit it to this project. Some plans, including free ones, may not show it or may not allow writing: see [`chatgpt.md`](../chatgpt.md).
-- **Without it:** Base + Variant B. Run `python -m filipides export --out training.md`, attach that file to the chat, and load the plan that comes back with `python -m filipides import-plan plan.json --dry-run`, then without `--dry-run`.
+- **Without it:** Base + Variant B. Run `python -m filipides export --out training.md`, attach that file to the chat and ask for a plan. The user saves the JSON that comes back as `plan.json` in the project folder, checks it with `python -m filipides import-plan plan.json --dry-run`, and loads it with the same command without `--dry-run`.
+
+### 9. Send the plans to the watch
+
+`python -m filipides push-plan --dry-run` shows what would be sent; without `--dry-run` it sends the running and cycling sessions of the next 7 days to Garmin Connect, and the watch gets them when it syncs. To do it every day, in GitHub: **Settings → Secrets and variables → Actions → Variables** tab, create `PUSH_PLANS` with value `true`.
 
 ### If something fails
 
@@ -119,3 +123,4 @@ Only after step 7 is green. Paste [`coach-instructions.md`](../coach-instruction
 | Garmin login fails | Check the password by signing in at connect.garmin.com, fix `.env`, run `login` again |
 | `No Garmin session stored` on GitHub | Run `login` locally; check both secrets are copied from the same `.env` |
 | `cannot be decrypted` | `ENCRYPTION_KEY` differs: make the secret equal to `.env` |
+| `ENCRYPTION_KEY is not a valid key` | Copy the whole line `genkey` printed, with the final `=` |

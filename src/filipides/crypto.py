@@ -5,7 +5,11 @@ from .config import env
 
 
 def _fernet() -> Fernet:
-    return Fernet(env("ENCRYPTION_KEY", required=True).encode())
+    try:
+        return Fernet(env("ENCRYPTION_KEY", required=True).encode())
+    except ValueError:
+        raise RuntimeError("ENCRYPTION_KEY is not a valid key. Copy the whole line that "
+                           "`python -m filipides genkey` prints (44 characters, ends in =).") from None
 
 
 def generate_key() -> str:

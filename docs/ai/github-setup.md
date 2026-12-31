@@ -1,6 +1,6 @@
 # AI guide: GitHub setup for fit-filipides
 
-**Audience: an AI assistant helping a non-technical user.** Read this whole file before starting. The human-readable version is `docs/guides/github-basics.md`.
+**Audience: an AI assistant helping a non-technical user.** Read this whole file before starting. For the full installation in order, use [`start-here.md`](start-here.md). Don't invent SQL, tables or scripts: the project creates its own. The human-readable version is `docs/guides/github-basics.md`.
 
 ## Your role and rules
 

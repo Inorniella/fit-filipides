@@ -79,14 +79,19 @@ def _connect_kwargs(url: str) -> dict:
     # Messages never include the URL: it holds the password and Actions logs may be read by others.
     if "[YOUR-PASSWORD]" in url:
         raise RuntimeError(BAD_URL.format(why="replace [YOUR-PASSWORD], brackets included, with your password"))
+    if any(p in url for p in ("<project-ref>", "<password>", "<pooler-host>")):
+        raise RuntimeError(BAD_URL.format(why="it is still the example from .env.example"))
     if not url.startswith(("postgresql://", "postgres://")):
         raise RuntimeError(BAD_URL.format(why="it must start with postgresql://"))
+    special = BAD_URL.format(why="the password may have characters such as / # ? that need URL-encoding; "
+                                 "a password of letters and digits avoids it")
     try:
         u = urlparse(url)
         url_port = u.port
     except ValueError:
-        raise RuntimeError(BAD_URL.format(why="the password may have characters such as / # ? that need "
-                                              "URL-encoding; a password of letters and digits avoids it")) from None
+        raise RuntimeError(special) from None
+    if u.netloc and "@" not in u.netloc and "@" in url:  # "/", "#" or "?" in the password cut the address short
+        raise RuntimeError(special)
     q = {k: v[0] for k, v in parse_qs(u.query).items()}
     if "@" in u.netloc and not (u.hostname or q.get("host")):
         raise RuntimeError(BAD_URL.format(why="the host is missing"))
