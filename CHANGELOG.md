@@ -14,6 +14,7 @@ Every version has a dated entry here, a git tag `vX.Y.Z` and a GitHub Release wi
 ### Added
 - Beginner guides for GitHub and Supabase (human articles and AI setup guides) in `docs/guides`.
 - Release process: `CONTRIBUTING.md` says how to tag a version, and a workflow creates the GitHub Release from the matching `CHANGELOG.md` entry when a `vX.Y.Z` tag is pushed.
+- Migration `011_users_timezone.sql`: adds `users.timezone`, which `log-session` reads. Without it the command failed on fresh installs. Apply it with `python -m filipides migrate --only 011`.
 
 ## [0.9.0] - 2026-12-17
 
